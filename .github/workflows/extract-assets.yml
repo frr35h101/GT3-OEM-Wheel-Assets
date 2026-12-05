@@ -34,16 +34,22 @@ jobs:
           printf 'Dealer icon files: '
           find extracted/dealer-icons -type f | wc -l
 
+      - name: Include working v0.10 mod archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "OEM_Factory_Wheels_NTSCU_v10_two_icon_test.zip" extracted/
+
       - name: Package extracted assets
         shell: bash
         run: |
           set -euo pipefail
-          zip -qr GT3-OEM-extracted-assets.zip extracted
+          zip -qr GT3-OEM-v10-and-assets.zip extracted
 
       - name: Upload extracted assets
         uses: actions/upload-artifact@v4
         with:
-          name: GT3-OEM-extracted-assets
-          path: GT3-OEM-extracted-assets.zip
+          name: GT3-OEM-v10-and-assets
+          path: GT3-OEM-v10-and-assets.zip
           if-no-files-found: error
           retention-days: 14
