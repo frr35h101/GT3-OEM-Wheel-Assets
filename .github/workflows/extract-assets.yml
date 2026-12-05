@@ -1,0 +1,46 @@
+name: Extract OEM wheel assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  extract-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out asset repository
+        uses: actions/checkout@v4
+
+      - name: Extract source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p extracted/wheels extracted/dealer-icons
+          unzip -q "wheel.zip" -d extracted/wheels
+          unzip -q "Dealer icon no bg.zip" -d extracted/dealer-icons
+          echo "Wheel archive contents:"
+          find extracted/wheels -type f | head -40
+          echo "Dealer icon archive contents:"
+          find extracted/dealer-icons -type f | head -40
+          echo "File totals:"
+          printf 'Wheel files: '
+          find extracted/wheels -type f | wc -l
+          printf 'Dealer icon files: '
+          find extracted/dealer-icons -type f | wc -l
+
+      - name: Package extracted assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip -qr GT3-OEM-extracted-assets.zip extracted
+
+      - name: Upload extracted assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: GT3-OEM-extracted-assets
+          path: GT3-OEM-extracted-assets.zip
+          if-no-files-found: error
+          retention-days: 14
