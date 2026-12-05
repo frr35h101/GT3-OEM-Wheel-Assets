@@ -24,10 +24,10 @@ jobs:
           mkdir -p extracted/wheels extracted/dealer-icons
           unzip -q "wheel.zip" -d extracted/wheels
           unzip -q "Dealer icon no bg.zip" -d extracted/dealer-icons
-          echo "Wheel archive contents:"
-          find extracted/wheels -type f | head -40
-          echo "Dealer icon archive contents:"
-          find extracted/dealer-icons -type f | head -40
+          echo "Wheel archive sample:"
+          find extracted/wheels -type f | sed -n '1,40p'
+          echo "Dealer icon archive sample:"
+          find extracted/dealer-icons -type f | sed -n '1,40p'
           echo "File totals:"
           printf 'Wheel files: '
           find extracted/wheels -type f | wc -l
