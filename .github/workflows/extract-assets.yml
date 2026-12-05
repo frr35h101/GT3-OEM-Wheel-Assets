@@ -2,6 +2,9 @@ name: Extract OEM wheel assets
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/extract-assets.yml"
 
 permissions:
   contents: read
